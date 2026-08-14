@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 3 - Bubble Sort</title>
+</head>
+<body>
+
+<h2>Sort the Entered Array</h2>
+
+<label>Enter numbers separated by commas:</label><br>
+<input type="text" id="numbers" size="40">
+<button onclick="sortArray()">Sort Array</button>
+
+<p id="original"></p>
+<p id="before"></p>
+<p id="sorted"></p>
+<p id="after"></p>
+
+<script>
+function sortArray() {
+
+    let input = document.getElementById("numbers").value;
+
+    let arr = [];
+    let word = "";
+    let count = 0;
+
+    for (let i = 0; i <= input.length; i++) {
+        if (i == input.length || input[i] == ",") {
+            arr[count] = Number(word);
+            count++;
+            word = "";
+
+            if (input[i + 1] == " ") {
+                i++;
+            }
+        } else {
+            word += input[i];
+        }
+    }
+
+    let original = [];
+
+    for (let i = 0; i < arr.length; i++) {
+        original[i] = arr[i];
+    }
+
+    document.getElementById("original").innerHTML =
+        "<b>Original Array:</b> " + original.join(", ");
+
+    let before = "<b>Before Sorting:</b><br>";
+
+    for (let i = 0; i < original.length; i++) {
+        before += "Index " + i + " : " + original[i] + "<br>";
+    }
+
+    document.getElementById("before").innerHTML = before;
+
+    for (let i = 0; i < arr.length - 1; i++) {
+        for (let j = 0; j < arr.length - 1 - i; j++) {
+            if (arr[j] > arr[j + 1]) {
+                let temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    document.getElementById("sorted").innerHTML =
+        "<b>Sorted Array:</b> " + arr.join(", ");
+
+    let after = "<b>After Sorting:</b><br>";
+
+    for (let i = 0; i < arr.length; i++) {
+        after += "Index " + i + " : " + arr[i] + "<br>";
+    }
+
+    document.getElementById("after").innerHTML = after;
+}
+</script>
+
+</body>
+</html>
